@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login — Lumina</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Playfair+Display:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    /* Same style as signup */
+    :root {
+      --bg: #0f0b1a;
+      --text: #f5f0e8;
+      --gold: #d4af37;
+      --rose-gold: #e8b923;
+      --card-bg: rgba(25,20,40,0.85);
+      --border: rgba(212,175,55,0.2);
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .auth-container {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 3.5rem 2.5rem;
+      box-shadow: 0 25px 80px rgba(0,0,0,0.5);
+    }
+
+    .logo {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 3.8rem;
+      text-align: center;
+      margin-bottom: 0.8rem;
+      background: linear-gradient(90deg, var(--gold), var(--rose-gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #d4c9a8;
+      font-size: 1.15rem;
+      margin-bottom: 2.5rem;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+    }
+
+    .form-group {
+      margin-bottom: 1.8rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.7rem;
+      font-size: 0.95rem;
+      color: #e0d4b0;
+      font-weight: 500;
+    }
+
+    input {
+      width: 100%;
+      padding: 1.1rem 1.4rem;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(212,175,55,0.3);
+      border-radius: 14px;
+      color: var(--text);
+      font-size: 1.05rem;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212,175,55,0.15);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 1.2rem;
+      background: linear-gradient(90deg, var(--gold), var(--rose-gold));
+      color: #0f0b1a;
+      border: none;
+      border-radius: 16px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 1.5rem;
+      transition: all 0.4s;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(212,175,55,0.5);
+    }
+
+    .link-container {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.98rem;
+      color: #c9b28a;
+    }
+
+    .link-container a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    .link-container a:hover {
+      color: var(--rose-gold);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="auth-container">
+    <div class="logo">LUMINA</div>
+    <div class="subtitle">Welcome back</div>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="your@email.com" required>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="••••••••" required>
+      </div>
+
+      <button type="submit" class="submit-btn">Sign In</button>
+    </form>
+
+    <div class="link-container">
+      Don't have an account? <a href="signup.html">Create one</a>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value.trim();
+
+      if (email && password.length >= 6) {
+        // Check if name exists from signup, otherwise use email prefix
+        let displayName = localStorage.getItem('luminaUserName');
+        if (!displayName) {
+          displayName = email.split('@')[0] || 'User';
+          localStorage.setItem('luminaUserName', displayName);
+        }
+
+        alert(`Welcome back, ${displayName}! ♡`);
+        window.location.href = "index.html";
+      } else {
+        alert("Please fill in all fields correctly.");
+      }
+    });
+  </script>
+
+</body>
+</html>

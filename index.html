@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lumina — Timeless Fragrances</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Playfair+Display:wght@400;500;600&family=Inter:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg: #0f0b1a;
+            --text: #f5f0e8;
+            --gold: #d4af37;
+            --rose-gold: #e8b923;
+            --card-bg: rgba(25, 20, 40, 0.75);
+            --border: rgba(212, 175, 55, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 1.6rem 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(15, 11, 26, 0.9);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 2.6rem;
+            background: linear-gradient(90deg, var(--gold), var(--rose-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.05rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .theme-toggle,
+        .cart-icon {
+            background: none;
+            border: none;
+            color: var(--gold);
+            font-size: 1.4rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .theme-toggle:hover,
+        .cart-icon:hover {
+            transform: scale(1.15);
+        }
+
+        #cartCount {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: #c41e3a;
+            color: white;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .account {
+            position: relative;
+            cursor: pointer;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .account-menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 100%;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem 0;
+            min-width: 160px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+        }
+
+        .account:hover .account-menu {
+            display: block;
+        }
+
+        /* Hero */
+        header {
+            height: 100vh;
+            background: linear-gradient(rgba(15, 11, 26, 0.8), rgba(15, 11, 26, 0.95)), url('https://images.pexels.com/photos/11417443/pexels-photo-11417443.jpeg') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 20%, rgba(212, 175, 55, 0.12) 0%, transparent 60%);
+        }
+
+        .hero-content h1 {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: clamp(5rem, 12vw, 8rem);
+            letter-spacing: 15px;
+            background: linear-gradient(90deg, var(--gold), var(--rose-gold), #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero-content p {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: #e8d4b9;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            font-style: italic;
+        }
+
+        .explore-btn {
+            display: inline-block;
+            padding: 1.4rem 4.2rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, var(--gold), var(--rose-gold));
+            color: #0f0b1a;
+            text-decoration: none;
+            border-radius: 50px;
+            box-shadow: 0 12px 35px rgba(212, 175, 55, 0.4);
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .explore-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 25px 60px rgba(212, 175, 55, 0.6);
+        }
+
+        .explore-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: 0.8s;
+        }
+
+        .explore-btn:hover::before {
+            left: 100%;
+        }
+
+        .section {
+            padding: 12rem 6% 10rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 4.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(90deg, var(--gold), var(--rose-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 3rem;
+        }
+
+        .perfume-card {
+            background: var(--card-bg);
+            border-radius: 28px;
+            overflow: hidden;
+            transition: all 0.6s ease;
+            border: 1px solid var(--border);
+            backdrop-filter: blur(12px);
+        }
+
+        .perfume-card:hover {
+            transform: translateY(-20px);
+            box-shadow: 0 35px 90px rgba(212, 175, 55, 0.25);
+        }
+
+        .perfume-card img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            transition: transform 0.8s;
+        }
+
+        .perfume-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .card-body {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .card-body h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 0.6rem;
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .price {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin: 1rem 0;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 1.2rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn-detail,
+        .btn-add {
+            flex: 1;
+            padding: 1rem;
+            border-radius: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.4s;
+        }
+
+        .btn-detail {
+            background: transparent;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+        }
+
+        .btn-add {
+            background: linear-gradient(90deg, var(--gold), var(--rose-gold));
+            color: #0f0b1a;
+            border: none;
+        }
+
+        .btn-detail:hover,
+        .btn-add:hover {
+            transform: scale(1.05);
+        }
+
+        #about {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border-radius: 32px;
+            padding: 7rem 8%;
+            margin: 8rem auto;
+            max-width: 1100px;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        #about p {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            line-height: 1.9;
+            max-width: 800px;
+            margin: 2rem auto;
+            color: #e8d4b9;
+            font-style: italic;
+        }
+
+        footer {
+            text-align: center;
+            padding: 7rem 6% 5rem;
+            border-top: 1px solid var(--border);
+            background: rgba(25, 20, 40, 0.6);
+        }
+
+        .footer-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2.5rem;
+        }
+
+        .footer-logo {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 3rem;
+            background: linear-gradient(90deg, var(--gold), var(--rose-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .footer-contact {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 3rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-contact a {
+            color: var(--gold);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            transition: color 0.3s;
+        }
+
+        .footer-contact a:hover {
+            color: var(--rose-gold);
+        }
+
+        .footer-legal {
+            font-size: 0.95rem;
+            color: #b0a080;
+            margin-top: 2rem;
+        }
+
+        /* Cart Sidebar */
+        #cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -420px;
+            width: 420px;
+            height: 100%;
+            background: rgba(25, 20, 40, 0.98);
+            backdrop-filter: blur(20px);
+            border-left: 1px solid var(--border);
+            color: var(--text);
+            transition: right 0.4s ease;
+            z-index: 1100;
+            padding: 2rem 1.8rem;
+            overflow-y: auto;
+        }
+
+        #cart-sidebar.open {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .cart-header h2 {
+            font-size: 1.6rem;
+            margin: 0;
+            color: var(--gold);
+        }
+
+        #closeCart {
+            background: none;
+            border: none;
+            color: #d4af37;
+            font-size: 2.2rem;
+            cursor: pointer;
+        }
+
+        .cart-empty {
+            text-align: center;
+            color: #b0a080;
+            font-style: italic;
+            margin: 4rem 0;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            padding: 1.2rem 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.12);
+        }
+
+        .cart-item img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .cart-item-price {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-top: 0.6rem;
+        }
+
+        .quantity-controls button {
+            width: 34px;
+            height: 34px;
+            background: rgba(212, 175, 55, 0.15);
+            border: 1px solid var(--gold);
+            border-radius: 8px;
+            color: var(--gold);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .quantity-controls button:hover {
+            background: rgba(212, 175, 55, 0.3);
+            transform: scale(1.08);
+        }
+
+        .quantity-controls span {
+            min-width: 24px;
+            text-align: center;
+            font-weight: 600;
+            color: var(--gold);
+        }
+
+        #cart-total {
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-align: right;
+            margin: 2.5rem 0 1.5rem;
+            color: var(--gold);
+            padding-top: 1.2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .cart-btn {
+            width: 100%;
+            padding: 1.2rem;
+            border: none;
+            border-radius: 16px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .cart-btn:not(.clear-cart) {
+            background: linear-gradient(90deg, var(--gold), var(--rose-gold));
+            color: #0f0b1a;
+            margin-top: 0.8rem;
+        }
+
+        .cart-btn:not(.clear-cart):hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(212, 175, 55, 0.5);
+        }
+
+        .clear-cart {
+            background: rgba(196, 30, 58, 0.8);
+            color: white;
+        }
+
+        .clear-cart:hover {
+            background: #c41e3a;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            max-width: 660px;
+            width: 92%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 3rem;
+            position: relative;
+            box-shadow: 0 30px 100px rgba(212, 175, 55, 0.2);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1.5rem;
+            right: 2rem;
+            font-size: 2.8rem;
+            cursor: pointer;
+            color: var(--gold);
+        }
+
+        .close-modal:hover {
+            color: #fff;
+        }
+
+        .modal-image-wrapper {
+            width: 100%;
+            height: 380px;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        #modalImg {
+            max-width: 95%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .notes-section {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: rgba(212, 175, 55, 0.08);
+            border-radius: 16px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .notes-section h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+        }
+
+        #modalName {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: 0.8rem;
+            color: var(--text);
+        }
+
+        #modalPrice {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+        }
+
+        #modalDesc {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #e8d4b9;
+            font-style: italic;
+        }
+
+        /* Favorite Heart Button */
+        .fav-btn {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            background: rgba(0, 0, 0, 0.4);
+            border: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            font-size: 1.6rem;
+            color: #ffffff88;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 10;
+            backdrop-filter: blur(4px);
+        }
+
+        .fav-btn:hover {
+            color: #ff4d4d;
+            transform: scale(1.15);
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .fav-btn.active {
+            color: #ff4d4d;
+            background: rgba(255, 77, 77, 0.15);
+        }
+
+        .fav-btn.active i {
+            font-weight: 900;
+        }
+
+        /* Optional: heart count badge in navbar (if you want to show how many are favorited) */
+        .fav-icon .badge {
+            position: absolute;
+            top: -6px;
+            right: -10px;
+            background: #ff4d4d;
+            color: white;
+            font-size: 0.65rem;
+            min-width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 4px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav id="navbar">
+        <div class="logo">LUMINA</div>
+        <div class="nav-links">
+            <a href="#collection">Collection</a>
+            <a href="#about">About</a>
+            <a href="#footer">Contact</a>
+            <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+            <button class="cart-icon" id="cartToggle"><i class="fas fa-shopping-bag"></i> <span
+                    id="cartCount">0</span></button>
+            <div class="account" id="accountBtn">
+                <span id="accountName">Account</span>
+                <div class="account-menu" id="accountMenu">
+                    <a href="#" id="logoutBtn" style="display:block; padding:0.8rem 1.5rem; color:#ff6b6b;">Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header id="home">
+        <div class="hero-content">
+            <h1>LUMINA</h1>
+            <p>Fragrances that whisper your story</p>
+            <a href="#collection" class="explore-btn">Explore Collection</a>
+        </div>
+    </header>
+
+    <section id="collection" class="section">
+        <h2>Signature Collection</h2>
+        <div class="gallery" id="gallery"></div>
+    </section>
+
+    <section id="about" class="section">
+        <h2>About Lumina</h2>
+        <p>Lumina was born from the quiet conviction that scent is memory made visible — a private language between skin
+            and soul.</p>
+        <p>We compose in shadows and silence: rare absolutes, hand-harvested resins, night-blooming florals and
+            forgotten woods. Every bottle is made in small, deliberate batches in Tamil Nadu — never rushed, never
+            mass-produced.</p>
+        <p>Our fragrances do not announce themselves. They wait. They unfold slowly like ink in water, revealing
+            themselves only to the one who wears them. Lumina is for those who understand that the most powerful
+            presence is the one felt long after it has passed.</p>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar">
+        <div class="cart-header">
+            <h2>YOUR CART (<span id="cartItemsCount">0</span>)</h2>
+            <button id="closeCart">×</button>
+        </div>
+
+        <div id="cart-items"></div>
+
+        <div id="cart-empty" class="cart-empty" style="display:none;">
+            Your cart is empty
+        </div>
+
+        <div id="cart-total">Total: $0.00</div>
+
+        <button class="cart-btn clear-cart" onclick="clearCart()">Clear Cart</button>
+        <button class="cart-btn" onclick="alert('Checkout simulation')">Proceed to Checkout</button>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">×</span>
+            <div class="modal-image-wrapper">
+                <img id="modalImg" src="" alt="Perfume">
+            </div>
+            <h2 id="modalName"></h2>
+            <div class="price" id="modalPrice"></div>
+
+            <div class="notes-section">
+                <h4>Fragrance Notes</h4>
+                <p id="modalNotes"></p>
+            </div>
+
+            <p id="modalDesc"></p>
+
+            <button class="btn-add" id="modalAddBtn"
+                style="margin-top:1.8rem; width:100%; padding:1.1rem; font-size:1.05rem;">
+                Add to Cart
+            </button>
+        </div>
+    </div>
+
+    <footer id="footer">
+        <div class="footer-content">
+            <div class="footer-logo">LUMINA</div>
+
+            <p
+                style="color:#e8d4b9; max-width:680px; margin:0 auto 2rem; font-family:'Playfair Display',serif; font-style:italic;">
+                Handcrafted in limited editions with love and intention in Tamil Nadu
+            </p>
+
+            <div class="footer-contact">
+                <a href="mailto:hello@lumina.scents">
+                    <i class="fas fa-envelope"></i> hello@lumina.scents
+                </a>
+                <a href="https://instagram.com/luminafragrances" target="_blank">
+                    <i class="fab fa-instagram"></i> @luminafragrances
+                </a>
+            </div>
+
+            <div class="footer-legal">
+                © 2026 Lumina Fragrances • All rights reserved
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Products
+        const products = [
+            { id: 1, name: "Midnight Velvet", price: 320, img: "https://thumbs.dreamstime.com/b/elegant-black-perfume-bottle-display-luxurious-design-studio-setting-close-370609572.jpg" },
+            { id: 2, name: "Crystal Dawn", price: 280, img: "https://thumbs.dreamstime.com/b/luxury-dark-perfume-bottle-elegant-texture-dramatic-lighting-black-table-luxurious-textured-surface-shown-398748368.jpg" },
+            { id: 3, name: "Lunar Silk", price: 260, img: "https://thumbs.dreamstime.com/b/luxury-perfume-bottle-gold-cap-black-fabric-fragrance-glass-faceted-glass-perfume-bottle-amber-liquid-gold-402329462.jpg" },
+            { id: 4, name: "Velvet Bloom", price: 340, img: "https://thumbs.dreamstime.com/b/elegant-black-perfume-bottle-textured-cap-resting-piece-driftwood-dried-vanilla-pods-creating-luxurious-natural-413317530.jpg" },
+            { id: 5, name: "Golden Ember", price: 380, img: "https://thumbs.dreamstime.com/b/glass-perfume-bottle-golden-liquid-inside-background-dark-smoky-creating-mysterious-atmosphere-387814660.jpg" },
+            { id: 6, name: "Blossom Whisper", price: 295, img: "https://thumbs.dreamstime.com/b/elegant-perfume-bottle-illuminated-against-dark-gradient-background-elegant-perfume-bottle-illuminated-against-dark-background-406749180.jpg" }
+        ];
+
+        // Render products
+        const gallery = document.getElementById('gallery');
+        products.forEach(p => {
+            const card = document.createElement('div');
+            card.className = 'perfume-card';
+            card.innerHTML = `
+  <img src="${p.img}" alt="${p.name}">
+  <button class="fav-btn" data-id="${p.id}" onclick="toggleFavorite(${p.id}, event)">
+    <i class="far fa-heart"></i>
+  </button>
+  <div class="card-body">
+    <h3>${p.name}</h3>
+    <div class="price">$${p.price}</div>
+    <div class="card-actions">
+      <button class="btn-detail" onclick="openDetail(${p.id})">Details</button>
+      <button class="btn-add" onclick="addToCart(${p.id})">Add to Cart</button>
+    </div>
+  </div>
+`;
+            gallery.appendChild(card);
+        });
+
+        // Cart
+        let cart = JSON.parse(localStorage.getItem('luminaCart')) || [];
+
+        function saveCart() {
+            localStorage.setItem('luminaCart', JSON.stringify(cart));
+            document.getElementById('cartCount').textContent = cart.reduce((sum, i) => sum + i.quantity, 0);
+            document.getElementById('cartItemsCount').textContent = cart.reduce((sum, i) => sum + i.quantity, 0);
+            renderCart();
+        }
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            const existing = cart.find(item => item.id === id);
+            if (existing) existing.quantity++;
+            else cart.push({ ...product, quantity: 1 });
+            saveCart();
+        }
+
+        function updateQuantity(id, change) {
+            const item = cart.find(i => i.id === id);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) cart = cart.filter(i => i.id !== id);
+                saveCart();
+            }
+        }
+
+        function clearCart() {
+            if (confirm("Clear entire cart?")) {
+                cart = [];
+                saveCart();
+            }
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-items');
+            const emptyMsg = document.getElementById('cart-empty');
+            container.innerHTML = '';
+
+            let total = 0;
+
+            if (cart.length === 0) {
+                emptyMsg.style.display = 'block';
+                document.getElementById('cart-total').textContent = 'Total: $0.00';
+                return;
+            }
+
+            emptyMsg.style.display = 'none';
+
+            cart.forEach(item => {
+                total += item.price * item.quantity;
+                const div = document.createElement('div');
+                div.className = 'cart-item';
+                div.innerHTML = `
+          <img src="${item.img}" alt="${item.name}">
+          <div class="cart-item-info">
+            <div class="cart-item-name">${item.name}</div>
+            <div class="cart-item-price">$${item.price} × ${item.quantity}</div>
+            <div class="quantity-controls">
+              <button onclick="updateQuantity(${item.id}, -1)">–</button>
+              <span>${item.quantity}</span>
+              <button onclick="updateQuantity(${item.id}, 1)">+</button>
+            </div>
+          </div>
+        `;
+                container.appendChild(div);
+            });
+
+            document.getElementById('cart-total').textContent = `Total: $${total.toFixed(2)}`;
+        }
+
+        document.getElementById('cartToggle').onclick = () => document.getElementById('cart-sidebar').classList.toggle('open');
+        document.getElementById('closeCart').onclick = () => document.getElementById('cart-sidebar').classList.remove('open');
+
+        // Product Detail Modal
+        function openDetail(id) {
+            const p = products.find(x => x.id === id);
+            if (!p) return;
+
+            document.getElementById('modalImg').src = p.img;
+            document.getElementById('modalName').textContent = p.name;
+            document.getElementById('modalPrice').textContent = `$${p.price}`;
+
+            const notesMap = {
+                1: "Top: Black Rose • Heart: Oud & Incense • Base: Amber & Labdanum",
+                2: "Top: Bergamot & Mandarin • Heart: Jasmine Sambac • Base: White Musk & Cedar",
+                3: "Top: Juicy Pear • Heart: Peony & Lily-of-the-Valley • Base: Sandalwood & Ambroxan",
+                4: "Top: Pink Pepper • Heart: Damask Rose • Base: Vanilla • Patchouli • Musk",
+                5: "Top: Saffron & Cinnamon • Heart: Caramel & Orange Blossom • Base: Tonka Bean & Vanilla",
+                6: "Top: Neroli • Heart: Lily & Orange Blossom • Base: Cashmere Wood & White Musk"
+            };
+
+            const descriptions = {
+                1: "A deep, enveloping embrace of oud and smoky amber wrapped in the velvet darkness of black rose. Mystery in a bottle.",
+                2: "Fresh citrus sparkles give way to luminous jasmine and a clean, skin-like white musk finish. Radiant first light.",
+                3: "Cool pear and delicate peony float over creamy sandalwood — soft, ethereal, quietly addictive.",
+                4: "Opulent Bulgarian rose melts into warm vanilla and earthy patchouli — romantic, addictive, slightly dangerous.",
+                5: "Exotic saffron dances with rich caramel and warm tonka — golden, gourmand, utterly captivating.",
+                6: "Delicate lily and neroli rest on soft cashmere wood — pure, airy, like a gentle morning whisper."
+            };
+
+            document.getElementById('modalNotes').textContent = notesMap[p.id] || "Top • Heart • Base notes";
+            document.getElementById('modalDesc').textContent = descriptions[p.id] || "A luxurious composition that unfolds slowly on the skin, leaving an elegant and memorable trail.";
+
+            document.getElementById('modalAddBtn').onclick = () => {
+                addToCart(p.id);
+                document.getElementById('productModal').style.display = 'none';
+            };
+
+            document.getElementById('productModal').style.display = 'flex';
+        }
+
+        document.getElementById('closeModal').onclick = () => {
+            document.getElementById('productModal').style.display = 'none';
+        };
+
+        document.getElementById('productModal').onclick = function (e) {
+            if (e.target === this) {
+                this.style.display = 'none';
+            }
+        };
+
+        // Theme Toggle (only dark mode for luxury feel, but kept toggle)
+        const themeToggle = document.getElementById('themeToggle');
+        themeToggle.style.display = 'none'; // Optional: hide toggle for pure dark luxury
+
+        // Login state - SHOW ONLY NAME
+        const userName = localStorage.getItem('luminaUserName');
+        const accountName = document.getElementById('accountName');
+        const logoutBtn = document.getElementById('logoutBtn');
+
+        if (userName) {
+            accountName.textContent = userName;  // Displays "madhu61104" or whatever you entered
+            logoutBtn.style.display = 'block';
+            logoutBtn.onclick = () => {
+                localStorage.removeItem('luminaUserName');
+                localStorage.removeItem('luminaUserEmail');
+                location.reload();
+            };
+        } else {
+            accountName.innerHTML = `<a href="login.html" style="color:var(--gold); text-decoration:none;">Login</a>`;
+        }
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+
+                if (targetElement) {
+                    const headerOffset = 90;
+                    const elementPosition = targetElement.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Initial cart render
+        saveCart();
+        // Favorites - Heart button functionality
+        let favorites = JSON.parse(localStorage.getItem('luminaFavorites')) || [];
+
+        function saveFavorites() {
+            localStorage.setItem('luminaFavorites', JSON.stringify(favorites));
+        }
+
+        function toggleFavorite(id, event) {
+            event.stopPropagation(); // Prevent modal opening when clicking heart
+
+            if (favorites.includes(id)) {
+                favorites = favorites.filter(favId => favId !== id);
+            } else {
+                favorites.push(id);
+            }
+
+            saveFavorites();
+            updateFavoriteIcons();
+        }
+
+        function updateFavoriteIcons() {
+            document.querySelectorAll('.fav-btn').forEach(btn => {
+                const id = Number(btn.dataset.id);
+                const icon = btn.querySelector('i');
+                if (favorites.includes(id)) {
+                    btn.classList.add('active');
+                    icon.classList.remove('far');
+                    icon.classList.add('fas');
+                } else {
+                    btn.classList.remove('active');
+                    icon.classList.remove('fas');
+                    icon.classList.add('far');
+                }
+            });
+        }
+
+        // Run once when page loads
+        updateFavoriteIcons();
+    </script>
+</body>
+
+</html>
